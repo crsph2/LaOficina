@@ -507,3 +507,8 @@ body {
 .toast-content h3 { font-size: var(--fs-sm); color: var(--accent); }
 .toast-content p { font-size: var(--fs-xs); color: var(--text-dim); }
 .toast-close { background: transparent; border: none; font-size: 1.2rem; color: var(--text-dim); cursor: pointer; }
+
+/* Fix: asegurar que [hidden] oculte el toast aunque .toast-notification use display:flex */
+.toast-notification[hidden] {
+  display: none !important;
+}
