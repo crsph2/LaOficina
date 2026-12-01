@@ -1,4 +1,4 @@
-const CACHE_NAME = 'officelive-cache-v2';
+const CACHE_NAME = 'officelive-cache-v3';
 const urlsToCache = [
   './',
   './index.html',
