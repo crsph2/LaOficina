@@ -80,6 +80,27 @@ const ssLimitDisplay = document.getElementById("ssLimitDisplay");
 let gameConfig = { muteDuration: 60, hpRegen: 1, moneyLimit: 10000 };
 
 // ============================================================
+//  FIX: Cierre del aviso "Pausa Activa"
+// ============================================================
+const pauseToast = document.getElementById("pauseToast");
+const closePauseBtn = document.getElementById("closePauseBtn");
+
+function hidePauseToast() {
+  if (!pauseToast) return;
+  pauseToast.hidden = true;
+}
+
+closePauseBtn?.addEventListener("click", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  hidePauseToast();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && pauseToast && !pauseToast.hidden) hidePauseToast();
+});
+
+// ============================================================
 //  AJUSTES DE AGARRE (persistentes)
 // ============================================================
 const GRAB_SETTINGS_KEY = "laoficina_grab_settings_v1";
